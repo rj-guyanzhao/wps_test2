@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT内部能力平台 - 第一阶段交互原型</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">CP</div>
+        <div>
+          <div class="brand-title">能力平台</div>
+          <div class="brand-subtitle">MVP交互原型</div>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-view="home">平台首页</button>
+        <button class="menu-item" data-view="market">能力市场</button>
+        <button class="menu-item" data-view="detail">能力详情</button>
+        <button class="menu-item" data-view="apply">能力申请</button>
+        <button class="menu-item" data-view="provider">提供方接入</button>
+        <button class="menu-item" data-view="admin">管理后台</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tag">Phase 1 MVP</div>
+        <p>覆盖：目录、搜索、申请、接入、治理总览</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">平台首页</h1>
+          <p id="pageDesc">第一阶段能力平台交互原型在线预览</p>
+        </div>
+        <div class="topbar-actions">
+          <input class="search-input" placeholder="搜索能力、团队、标签" />
+          <button class="primary-btn">新建申请</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero-card">
+          <div>
+            <div class="eyebrow">第一阶段建设目标</div>
+            <h2>能力可展示、可申请、可接入、可治理</h2>
+            <p>首期聚焦能力目录、能力搜索、接入申请、提供方接入与基础治理闭环，支持 API / Agent / Tool 三类能力先行落地。</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-goto="market">浏览能力市场</button>
+              <button class="secondary-btn" data-goto="provider">查看接入方式</button>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-label">已接入能力</div>
+              <div class="metric-value">128</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">覆盖团队</div>
+              <div class="metric-value">23</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">本月调用量</div>
+              <div class="metric-value">2.4M</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>能力分类</h3>
+            </div>
+            <div class="category-grid">
+              <div class="category-card" data-goto="market">API 市场</div>
+              <div class="category-card" data-goto="market">AI Agent</div>
+              <div class="category-card" data-goto="market">工具市场</div>
+              <div class="category-card">低代码（后续）</div>
+              <div class="category-card">MCP（后续）</div>
+              <div class="category-card">工作流（后续）</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>建设范围</h3>
+            </div>
+            <ul class="timeline-list">
+              <li>能力目录与搜索</li>
+              <li>能力详情与文档入口</li>
+              <li>统一申请与审批</li>
+              <li>提供方接入向导</li>
+              <li>基础运营与治理看板</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-market">
+        <div class="toolbar">
+          <div class="filter-group">
+            <span class="filter active">全部</span>
+            <span class="filter">API</span>
+            <span class="filter">Agent</span>
+            <span class="filter">Tool</span>
+          </div>
+          <div class="filter-group">
+            <span class="chip">高复用</span>
+            <span class="chip">企业级</span>
+            <span class="chip">审批后可用</span>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="ability-card" data-goto="detail">
+            <div class="ability-type api">API</div>
+            <h3>客户画像查询服务</h3>
+            <p>统一提供客户基础画像、标签、分层等查询能力。</p>
+            <div class="meta-row"><span>owner: customer-tech</span><span>L4</span></div>
+          </article>
+
+          <article class="ability-card" data-goto="detail">
+            <div class="ability-type agent">Agent</div>
+            <h3>风险分析 Agent</h3>
+            <p>基于客户数据、知识库和规则引擎输出风险建议。</p>
+            <div class="meta-row"><span>owner: risk-tech</span><span>L3</span></div>
+          </article>
+
+          <article class="ability-card" data-goto="detail">
+            <div class="ability-type tool">Tool</div>
+            <h3>批量工单处理工具</h3>
+            <p>支持批量流转、批量变更、批量补偿等运维处理。</p>
+            <div class="meta-row"><span>owner: ops-platform</span><span>L3</span></div>
+          </article>
+
+          <article class="ability-card">
+            <div class="ability-type api">API</div>
+            <h3>统一消息发送服务</h3>
+            <p>统一短信、邮件、站内信等消息发送接口。</p>
+            <div class="meta-row"><span>owner: message-center</span><span>L5</span></div>
+          </article>
+
+          <article class="ability-card">
+            <div class="ability-type agent">Agent</div>
+            <h3>知识问答 Agent</h3>
+            <p>面向内部制度、流程与项目文档的问答能力。</p>
+            <div class="meta-row"><span>owner: ai-platform</span><span>L2</span></div>
+          </article>
+
+          <article class="ability-card">
+            <div class="ability-type tool">Tool</div>
+            <h3>数据修复脚本平台</h3>
+            <p>支持受控脚本执行、审批、审计与结果回放。</p>
+            <div class="meta-row"><span>owner: data-ops</span><span>L4</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-detail">
+        <div class="detail-layout">
+          <div class="panel detail-main">
+            <div class="detail-header">
+              <div>
+                <div class="ability-type agent">Agent</div>
+                <h2>风险分析 Agent</h2>
+                <p>面向风控和运营团队，结合客户画像、规则与历史案例提供自动分析建议。</p>
+              </div>
+              <button class="primary-btn" data-goto="apply">申请使用</button>
+            </div>
+
+            <div class="tabs">
+              <span class="tab active">概览</span>
+              <span class="tab">接口/输入输出</span>
+              <span class="tab">版本</span>
+              <span class="tab">运行指标</span>
+            </div>
+
+            <div class="info-block">
+              <h3>基本信息</h3>
+              <div class="info-grid">
+                <div><label>所属团队</label><span>risk-tech</span></div>
+                <div><label>能力级别</label><span>L3</span></div>
+                <div><label>可见范围</label><span>审批后可用</span></div>
+                <div><label>调用方式</label><span>Agent Gateway</span></div>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3>输入输出示例</h3>
+              <pre class="code-box">Input:
+{
+  "customerId": "C10001",
+  "context": {"source": "crm"}
+}
+
+Output:
+{
+  "riskLevel": "medium",
+  "recommendation": "建议人工复核"
+}</pre>
+            </div>
+          </div>
+
+          <div class="panel detail-side">
+            <h3>运营状态</h3>
+            <div class="status-item"><label>成功率</label><strong>99.3%</strong></div>
+            <div class="status-item"><label>P95 延迟</label><strong>2.8s</strong></div>
+            <div class="status-item"><label>本月调用</label><strong>183,220</strong></div>
+            <div class="status-item"><label>最近更新</label><strong>2026-07-08</strong></div>
+
+            <h3>相关能力</h3>
+            <ul class="link-list">
+              <li>客户画像查询服务</li>
+              <li>企业知识库问答</li>
+              <li>工单自动流转工具</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-apply">
+        <div class="panel form-panel">
+          <div class="panel-header">
+            <h3>能力申请</h3>
+            <span class="status-badge">审批流：标准能力接入</span>
+          </div>
+
+          <form class="prototype-form">
+            <div class="form-grid">
+              <label>
+                <span>申请能力</span>
+                <input value="风险分析 Agent" />
+              </label>
+              <label>
+                <span>申请团队</span>
+                <input value="marketing-tech" />
+              </label>
+              <label>
+                <span>消费系统</span>
+                <input placeholder="请输入系统名称" />
+              </label>
+              <label>
+                <span>目标环境</span>
+                <select>
+                  <option>TEST</option>
+                  <option>PRE</option>
+                  <option>PROD</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>使用场景说明</span>
+              <textarea rows="5" placeholder="请输入业务场景、调用方式、预估调用量"></textarea>
+            </label>
+
+            <label>
+              <span>预估调用量</span>
+              <input placeholder="例如：10000次/天" />
+            </label>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-btn">保存草稿</button>
+              <button type="button" class="primary-btn">提交申请</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="view-provider">
+        <div class="grid two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>提供方接入流程</h3>
+            </div>
+            <ol class="step-list">
+              <li>准备 capability.yaml</li>
+              <li>补充 OpenAPI / Schema / 文档</li>
+              <li>提交注册申请</li>
+              <li>自动校验与连通性检查</li>
+              <li>审核后发布上架</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>接入方式</h3>
+            </div>
+            <div class="option-list">
+              <div class="option-card">控制台录入</div>
+              <div class="option-card">OpenAPI 导入</div>
+              <div class="option-card">YAML 文件导入</div>
+              <div class="option-card">CI/CD 自动注册</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel code-panel">
+          <div class="panel-header">
+            <h3>capability.yaml 示例</h3>
+          </div>
+          <pre class="code-box small">apiVersion: capability.platform/v1
+kind: Capability
+metadata:
+  name: customer-risk-agent
+  displayName: 客户风险分析Agent
+  ownerTeam: risk-tech
+spec:
+  type: AI_AGENT
+  version: 1.0.0
+  runtime:
+    protocol: http
+    accessMode: gateway</pre>
+        </div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="stats-grid">
+          <div class="metric-card large">
+            <div class="metric-label">待审核能力</div>
+            <div class="metric-value">12</div>
+          </div>
+          <div class="metric-card large">
+            <div class="metric-label">待审批申请</div>
+            <div class="metric-value">34</div>
+          </div>
+          <div class="metric-card large">
+            <div class="metric-label">异常能力告警</div>
+            <div class="metric-value">5</div>
+          </div>
+          <div class="metric-card large">
+            <div class="metric-label">本月新增能力</div>
+            <div class="metric-value">18</div>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>待处理事项</h3>
+            </div>
+            <ul class="task-list">
+              <li>风险分析 Agent 发布审核</li>
+              <li>客户画像 API 生产权限申请</li>
+              <li>批量工单工具安全复审</li>
+              <li>统一消息服务版本下线通知</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>治理视角</h3>
+            </div>
+            <ul class="timeline-list">
+              <li>高风险工具必须审批</li>
+              <li>L4/L5 能力必须配置 SLA</li>
+              <li>Agent 调用必须保留审计链路</li>
+              <li>能力下线需提前通知订阅方</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
